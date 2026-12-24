@@ -4,6 +4,7 @@
 
 Pipeline (each stage is isolated, so one failing stage never crashes the run):
     1. data_pipeline.load_and_clean   every *.csv in --input, classified by columns
+                                      (or one fire from a .tfrecord file, see --sample)
     2. predictor.train_and_predict    Random Forest risk map (or heuristic fallback)
     3. optimizer.compare_strategies   Baseline vs Optimized dispatch, SAME seed/ignition/fleet
     4. write <output>/results.json    machine-readable summary
@@ -19,6 +20,7 @@ import json
 import math
 import os
 import sys
+import tempfile
 import time
 import traceback
 from datetime import datetime, timezone
@@ -29,6 +31,7 @@ import numpy as np
 # Make sibling modules importable however the script is launched.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from convert_tfrecord import find_tfrecords, load_sample, write_csvs  # noqa: E402
 from data_pipeline import GRID_SIZE, load_and_clean  # noqa: E402
 from optimizer import (DEFAULT_IGNITION, DEFAULT_MAX_TICKS, DEFAULT_SEED,  # noqa: E402
                        compare_strategies, evaluate_over_seeds, make_fleet)
@@ -139,7 +142,9 @@ def improvement_block(base: dict, opt: dict, imp: dict) -> dict:
 # --------------------------------------------------------------------------
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Mission 01: The Fireline - end-to-end evaluator run")
-    p.add_argument("--input", default="data", help="folder with input CSVs (default: data)")
+    p.add_argument("--input", default="data", help="folder with input CSVs, or a .tfrecord file (default: data)")
+    p.add_argument("--sample", type=int, default=None,
+                   help="which fire to use from a .tfrecord file (default: the largest clean one)")
     p.add_argument("--output", default="results", help="folder for results.json (default: results)")
     p.add_argument("--seed", type=int, default=DEFAULT_SEED, help="random seed shared by both strategies")
     p.add_argument("--ignition", type=int, nargs=2, metavar=("ROW", "COL"), default=None,
@@ -154,6 +159,13 @@ def parse_args(argv=None):
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    # The organiser datasets (terrain.csv, thermal_packets.csv, ...) have their own pipeline,
+    # which also covers the Blackout bonus mission.
+    from ooty_data import is_ooty_folder
+    if is_ooty_folder(args.input):
+        from ooty_mission import main as ooty_main
+        return ooty_main(["--input", str(args.input), "--output", str(args.output),
+                          "--seeds", str(args.robustness_seeds or 20)])
     t_start = time.perf_counter()
     in_dir, out_dir = Path(args.input), Path(args.output)
     sim_params = SimParams()
@@ -191,7 +203,20 @@ def main(argv=None) -> int:
     arrays = None
     log("[1/4] Data pipeline: loading and cleaning CSVs ...")
     try:
-        arrays, dq = load_and_clean(in_dir, grid_size=args.grid_size)
+        records = find_tfrecords(in_dir)
+        if records:
+            index, sample = load_sample(records[0], args.sample)
+            with tempfile.TemporaryDirectory() as tmp:
+                fire_start = write_csvs(sample, Path(tmp))
+                arrays, dq = load_and_clean(tmp, grid_size=args.grid_size)
+            dq["files_loaded"] = [f"{records[0].name} (sample {index})"]
+            if len(records) > 1:
+                dq["warnings"].append(f"{len(records)} .tfrecord files found; only {records[0].name} was used.")
+            if args.ignition is None:
+                args.ignition = fire_start
+            results["config"]["tfrecord_sample"] = index
+        else:
+            arrays, dq = load_and_clean(in_dir, grid_size=args.grid_size)
         shape = (args.grid_size, args.grid_size)
         arrays = ensure_required_fields(arrays, dq, shape)
         results["data_quality_summary"] = {

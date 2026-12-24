@@ -1,0 +1,898 @@
+{
+  "mission": "Ooty Hacks 2026 - Mission 01: The Fireline + The Blackout",
+  "generated_utc": "2026-12-24T16:04:34+00:00",
+  "input": "data_ooty",
+  "settings": {
+    "burn_ticks": 5,
+    "members": 200,
+    "sensor_temper": 0.03,
+    "seeds": 20
+  },
+  "stages": {
+    "data": "PASSED",
+    "spread_model": "PASSED",
+    "simulation_check": "PASSED",
+    "blackout": "PASSED",
+    "checkpoint_dispatch": "PASSED",
+    "containment": "PASSED"
+  },
+  "errors": [],
+  "data_quality": {
+    "terrain.csv": {
+      "exact_duplicates_removed": 90,
+      "conflicting_duplicate_keys": 0,
+      "cell_id_mismatches": 0,
+      "cells_present": 4096,
+      "cells_missing": 0,
+      "elevation_feet_converted": 180,
+      "fuel_density_missing_or_invalid_filled": 70,
+      "fuel_moisture_missing_or_invalid_filled": 130,
+      "non_burnable_rock_cells": 206
+    },
+    "resources.csv": {
+      "exact_duplicates_removed": 0,
+      "conflicting_duplicate_keys": 0
+    },
+    "thermal_packets.csv": {
+      "exact_duplicates_removed": 1354,
+      "conflicting_duplicate_keys": 0,
+      "percent_values_converted": 25396,
+      "missing_or_-999_dropped": 3972,
+      "out_of_range_artifacts_dropped": 1040,
+      "arrives_before_measured_dropped": 0,
+      "packets_used": 54167
+    },
+    "weather_packets.csv": {
+      "exact_duplicates_removed": 171,
+      "conflicting_duplicate_keys": 0,
+      "speed_km_h_converted": 1972,
+      "wind_speed_missing": 229,
+      "wind_speed_invalid_removed": 122,
+      "wind_direction_missing": 214,
+      "wind_direction_invalid_removed": 129,
+      "temperature_invalid_removed": 0,
+      "humidity_invalid_removed": 95,
+      "wind_speed_spikes_removed": 0
+    },
+    "weather.csv": {
+      "exact_duplicates_removed": 35,
+      "conflicting_duplicate_keys": 0,
+      "speed_km_h_converted": 794,
+      "wind_speed_missing": 75,
+      "wind_speed_invalid_removed": 0,
+      "wind_direction_missing": 0,
+      "wind_direction_invalid_removed": 0,
+      "temperature_invalid_removed": 0,
+      "humidity_invalid_removed": 0,
+      "wind_speed_spikes_removed": 0
+    },
+    "historical_transitions.csv": {
+      "exact_duplicates_removed": 120,
+      "rows_with_missing_values_dropped": 300,
+      "rows_used": 11700
+    },
+    "calibration_truth.csv": {
+      "scenario_checkpoints": 5,
+      "burnable_matches_land_cover": true
+    }
+  },
+  "grid": {
+    "rows": 64,
+    "cols": 64,
+    "cell_m": 100,
+    "step_min": 10
+  },
+  "units": [
+    {
+      "unit_id": "U1",
+      "row": 63,
+      "col": 0,
+      "speed_cells": 9.0,
+      "capacity": 8,
+      "cooldown_ticks": 3
+    },
+    {
+      "unit_id": "U2",
+      "row": 63,
+      "col": 63,
+      "speed_cells": 8.0,
+      "capacity": 10,
+      "cooldown_ticks": 4
+    },
+    {
+      "unit_id": "U3",
+      "row": 0,
+      "col": 0,
+      "speed_cells": 7.0,
+      "capacity": 12,
+      "cooldown_ticks": 5
+    },
+    {
+      "unit_id": "U4",
+      "row": 0,
+      "col": 63,
+      "speed_cells": 10.0,
+      "capacity": 6,
+      "cooldown_ticks": 3
+    },
+    {
+      "unit_id": "U5",
+      "row": 63,
+      "col": 32,
+      "speed_cells": 6.0,
+      "capacity": 14,
+      "cooldown_ticks": 5
+    },
+    {
+      "unit_id": "U6",
+      "row": 31,
+      "col": 0,
+      "speed_cells": 8.5,
+      "capacity": 9,
+      "cooldown_ticks": 4
+    }
+  ],
+  "adaption_ai": {
+    "files": {},
+    "used": false,
+    "note": "No Adaption AI file found. Put Adaption-prepared transitions (same columns as historical_transitions.csv) in adaption/*.csv.",
+    "upload_file": "results_ooty/adaption_upload/historical_transitions_clean.csv"
+  },
+  "spread_model": {
+    "chosen": "logistic",
+    "cv": "5-fold, grouped by historical scenario",
+    "n_rows": 11700,
+    "positive_rate": 0.1971,
+    "extra_training_rows": 0,
+    "candidates": {
+      "logistic": {
+        "log_loss": 0.3709,
+        "brier": 0.1165,
+        "roc_auc": 0.8328
+      },
+      "logistic_interactions": {
+        "log_loss": 0.3716,
+        "brier": 0.1167,
+        "roc_auc": 0.832
+      },
+      "gradient_boosting": {
+        "log_loss": 0.3784,
+        "brier": 0.1186,
+        "roc_auc": 0.8248
+      },
+      "constant_rate": {
+        "log_loss": 0.4963,
+        "brier": 0.1582,
+        "roc_auc": 0.5
+      }
+    },
+    "coefficients_per_unit": {
+      "fuel_density": 3.1008,
+      "moisture": -5.1684,
+      "slope_deg": 0.0456,
+      "wind_toward_target_ms": 0.1224,
+      "distance_m": -0.0088
+    }
+  },
+  "simulation_check": [
+    {
+      "scenario": "CAL01",
+      "checkpoint": 18,
+      "true_affected": 170,
+      "simulated_affected": 217.7,
+      "true_burning": 94,
+      "simulated_burning": 115.5,
+      "affected_roc_auc": 0.9961
+    },
+    {
+      "scenario": "CAL01",
+      "checkpoint": 30,
+      "true_affected": 569,
+      "simulated_affected": 663.3,
+      "true_burning": 209,
+      "simulated_burning": 203.5,
+      "affected_roc_auc": 0.9935
+    },
+    {
+      "scenario": "CAL01",
+      "checkpoint": 42,
+      "true_affected": 1211,
+      "simulated_affected": 1292.1,
+      "true_burning": 338,
+      "simulated_burning": 292.3,
+      "affected_roc_auc": 0.9734
+    },
+    {
+      "scenario": "CAL01",
+      "checkpoint": 54,
+      "true_affected": 2060,
+      "simulated_affected": 2233.7,
+      "true_burning": 404,
+      "simulated_burning": 403.3,
+      "affected_roc_auc": 0.9553
+    },
+    {
+      "scenario": "CAL01",
+      "checkpoint": 66,
+      "true_affected": 2920,
+      "simulated_affected": 2982.9,
+      "true_burning": 398,
+      "simulated_burning": 257.5,
+      "affected_roc_auc": 0.9399
+    }
+  ],
+  "blackout_validation": {
+    "method": "CAL01, each checkpoint predicted with a sensor model and calibration fitted on the other 4 checkpoints",
+    "cells": "burnable cells only",
+    "targets": {
+      "burning_now": {
+        "physics_only": {
+          "roc_auc": 0.8885,
+          "average_precision": 0.3311,
+          "brier": 0.05719,
+          "log_loss": 0.1894,
+          "positives": 1443,
+          "n": 19450
+        },
+        "assimilated": {
+          "roc_auc": 0.9232,
+          "average_precision": 0.4316,
+          "brier": 0.05141,
+          "log_loss": 0.1671,
+          "positives": 1443,
+          "n": 19450
+        },
+        "assimilated_calibrated": {
+          "roc_auc": 0.9162,
+          "average_precision": 0.4006,
+          "brier": 0.05135,
+          "log_loss": 0.164,
+          "positives": 1443,
+          "n": 19450
+        },
+        "calibration_used": true,
+        "per_checkpoint_average_precision": {
+          "CAL01@18": 0.5616,
+          "CAL01@30": 0.555,
+          "CAL01@42": 0.4819,
+          "CAL01@54": 0.3614,
+          "CAL01@66": 0.3406
+        }
+      },
+      "affected_now": {
+        "physics_only": {
+          "roc_auc": 0.9786,
+          "average_precision": 0.9569,
+          "brier": 0.05625,
+          "log_loss": 0.184,
+          "positives": 6930,
+          "n": 19450
+        },
+        "assimilated": {
+          "roc_auc": 0.9844,
+          "average_precision": 0.9685,
+          "brier": 0.04609,
+          "log_loss": 0.1549,
+          "positives": 6930,
+          "n": 19450
+        },
+        "assimilated_calibrated": {
+          "roc_auc": 0.9836,
+          "average_precision": 0.9662,
+          "brier": 0.04634,
+          "log_loss": 0.1518,
+          "positives": 6930,
+          "n": 19450
+        },
+        "calibration_used": true,
+        "per_checkpoint_average_precision": {
+          "CAL01@18": 0.9115,
+          "CAL01@30": 0.9568,
+          "CAL01@42": 0.9528,
+          "CAL01@54": 0.9621,
+          "CAL01@66": 0.9779
+        }
+      },
+      "new_affected_3": {
+        "physics_only": {
+          "roc_auc": 0.8619,
+          "average_precision": 0.1929,
+          "brier": 0.04028,
+          "log_loss": 0.1489,
+          "positives": 897,
+          "n": 19450
+        },
+        "assimilated": {
+          "roc_auc": 0.8959,
+          "average_precision": 0.2638,
+          "brier": 0.038,
+          "log_loss": 0.1369,
+          "positives": 897,
+          "n": 19450
+        },
+        "assimilated_calibrated": {
+          "roc_auc": 0.8854,
+          "average_precision": 0.2431,
+          "brier": 0.03799,
+          "log_loss": 0.1336,
+          "positives": 897,
+          "n": 19450
+        },
+        "calibration_used": true,
+        "per_checkpoint_average_precision": {
+          "CAL01@18": 0.4209,
+          "CAL01@30": 0.3418,
+          "CAL01@42": 0.297,
+          "CAL01@54": 0.1733,
+          "CAL01@66": 0.2597
+        }
+      },
+      "new_affected_6": {
+        "physics_only": {
+          "roc_auc": 0.8848,
+          "average_precision": 0.3513,
+          "brier": 0.06552,
+          "log_loss": 0.2123,
+          "positives": 1693,
+          "n": 19450
+        },
+        "assimilated": {
+          "roc_auc": 0.9133,
+          "average_precision": 0.4531,
+          "brier": 0.05918,
+          "log_loss": 0.1916,
+          "positives": 1693,
+          "n": 19450
+        },
+        "assimilated_calibrated": {
+          "roc_auc": 0.9074,
+          "average_precision": 0.4241,
+          "brier": 0.05963,
+          "log_loss": 0.1976,
+          "positives": 1693,
+          "n": 19450
+        },
+        "calibration_used": false,
+        "per_checkpoint_average_precision": {
+          "CAL01@18": 0.6086,
+          "CAL01@30": 0.6003,
+          "CAL01@42": 0.4653,
+          "CAL01@54": 0.3521,
+          "CAL01@66": 0.4831
+        }
+      }
+    }
+  },
+  "sensors": {
+    "reliability_on_CAL01": {
+      "DRONE_A": {
+        "labelled_readings": 3440,
+        "burning_vs_unburned_auc": 0.9256,
+        "false_hot_rate": 0.0606
+      },
+      "DRONE_B": {
+        "labelled_readings": 3288,
+        "burning_vs_unburned_auc": 0.9258,
+        "false_hot_rate": 0.1122
+      },
+      "GROUND_A": {
+        "labelled_readings": 4649,
+        "burning_vs_unburned_auc": 0.9548,
+        "false_hot_rate": 0.0696
+      },
+      "SAT_A": {
+        "labelled_readings": 3434,
+        "burning_vs_unburned_auc": 0.9178,
+        "false_hot_rate": 0.0977
+      }
+    },
+    "coverage_drops": {
+      "BLIND01": [
+        "SAT_A steps 24-29: 120 packets (usual 385)",
+        "SAT_A steps 30-35: 107 packets (usual 385)",
+        "DRONE_A steps 72-77: 126 packets (usual 377)",
+        "DRONE_B steps 72-77: 123 packets (usual 365)",
+        "GROUND_A steps 72-77: 79 packets (usual 459)"
+      ],
+      "BLIND02": [
+        "SAT_A steps 24-29: 121 packets (usual 383)",
+        "SAT_A steps 30-35: 113 packets (usual 383)",
+        "DRONE_A steps 72-77: 126 packets (usual 378)",
+        "DRONE_B steps 72-77: 126 packets (usual 374)",
+        "GROUND_A steps 72-77: 72 packets (usual 464)"
+      ],
+      "CAL01": [
+        "SAT_A steps 24-29: 89 packets (usual 377)",
+        "SAT_A steps 30-35: 121 packets (usual 377)",
+        "DRONE_A steps 72-77: 123 packets (usual 377)",
+        "DRONE_B steps 72-77: 130 packets (usual 364)",
+        "GROUND_A steps 72-77: 78 packets (usual 465)",
+        "SAT_A steps 72-77: 186 packets (usual 377)"
+      ]
+    },
+    "drone_conflicts": {
+      "cells_seen_by_both": 667,
+      "disagree_hot_vs_cold": 76
+    }
+  },
+  "blackout_outputs": {
+    "predictions_csv": "blackout_predictions.csv",
+    "rows": 61440,
+    "columns_are_probabilities": [
+      "burning_now",
+      "affected_now",
+      "new_affected_3",
+      "new_affected_6"
+    ],
+    "expected_counts": {
+      "CAL01@18": {
+        "burning_now": 119.7,
+        "affected_now": 211.3,
+        "new_affected_3": 100.9,
+        "new_affected_6": 206.2
+      },
+      "CAL01@30": {
+        "burning_now": 214.4,
+        "affected_now": 589.1,
+        "new_affected_3": 148.1,
+        "new_affected_6": 275.5
+      },
+      "CAL01@42": {
+        "burning_now": 307.1,
+        "affected_now": 1205.0,
+        "new_affected_3": 211.1,
+        "new_affected_6": 422.3
+      },
+      "CAL01@54": {
+        "burning_now": 437.4,
+        "affected_now": 2094.5,
+        "new_affected_3": 245.5,
+        "new_affected_6": 445.1
+      },
+      "CAL01@66": {
+        "burning_now": 367.9,
+        "affected_now": 2900.1,
+        "new_affected_3": 182.8,
+        "new_affected_6": 294.0
+      },
+      "BLIND01@18": {
+        "burning_now": 113.1,
+        "affected_now": 195.5,
+        "new_affected_3": 95.7,
+        "new_affected_6": 193.5
+      },
+      "BLIND01@30": {
+        "burning_now": 185.7,
+        "affected_now": 440.0,
+        "new_affected_3": 124.3,
+        "new_affected_6": 207.0
+      },
+      "BLIND01@42": {
+        "burning_now": 337.4,
+        "affected_now": 993.5,
+        "new_affected_3": 232.8,
+        "new_affected_6": 429.3
+      },
+      "BLIND01@54": {
+        "burning_now": 493.3,
+        "affected_now": 2098.8,
+        "new_affected_3": 306.8,
+        "new_affected_6": 574.6
+      },
+      "BLIND01@66": {
+        "burning_now": 399.3,
+        "affected_now": 3169.2,
+        "new_affected_3": 171.6,
+        "new_affected_6": 258.3
+      },
+      "BLIND02@18": {
+        "burning_now": 120.5,
+        "affected_now": 212.5,
+        "new_affected_3": 102.4,
+        "new_affected_6": 210.0
+      },
+      "BLIND02@30": {
+        "burning_now": 227.6,
+        "affected_now": 582.5,
+        "new_affected_3": 162.3,
+        "new_affected_6": 307.6
+      },
+      "BLIND02@42": {
+        "burning_now": 340.2,
+        "affected_now": 1146.2,
+        "new_affected_3": 220.7,
+        "new_affected_6": 418.8
+      },
+      "BLIND02@54": {
+        "burning_now": 412.8,
+        "affected_now": 1859.5,
+        "new_affected_3": 271.6,
+        "new_affected_6": 500.5
+      },
+      "BLIND02@66": {
+        "burning_now": 416.7,
+        "affected_now": 3037.4,
+        "new_affected_3": 188.9,
+        "new_affected_6": 323.0
+      }
+    }
+  },
+  "checkpoint_dispatch": {
+    "CAL01@18": {
+      "none": {
+        "expected_new_cells": 200.99,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 196.52,
+        "cells_treated": 12,
+        "unit_travel_km": 19.36
+      },
+      "optimized": {
+        "expected_new_cells": 184.92,
+        "cells_treated": 42,
+        "unit_travel_km": 20.61
+      }
+    },
+    "CAL01@30": {
+      "none": {
+        "expected_new_cells": 269.28,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 264.98,
+        "cells_treated": 13,
+        "unit_travel_km": 17.61
+      },
+      "optimized": {
+        "expected_new_cells": 251.05,
+        "cells_treated": 52,
+        "unit_travel_km": 19.7
+      }
+    },
+    "CAL01@42": {
+      "none": {
+        "expected_new_cells": 415.15,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 408.35,
+        "cells_treated": 16,
+        "unit_travel_km": 16.23
+      },
+      "optimized": {
+        "expected_new_cells": 387.41,
+        "cells_treated": 54,
+        "unit_travel_km": 18.76
+      }
+    },
+    "CAL01@54": {
+      "none": {
+        "expected_new_cells": 433.68,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 422.54,
+        "cells_treated": 28,
+        "unit_travel_km": 11.02
+      },
+      "optimized": {
+        "expected_new_cells": 401.46,
+        "cells_treated": 56,
+        "unit_travel_km": 15.69
+      }
+    },
+    "CAL01@66": {
+      "none": {
+        "expected_new_cells": 280.1,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 273.39,
+        "cells_treated": 20,
+        "unit_travel_km": 12.76
+      },
+      "optimized": {
+        "expected_new_cells": 246.33,
+        "cells_treated": 58,
+        "unit_travel_km": 11.76
+      }
+    },
+    "BLIND01@18": {
+      "none": {
+        "expected_new_cells": 187.84,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 184.04,
+        "cells_treated": 12,
+        "unit_travel_km": 19.82
+      },
+      "optimized": {
+        "expected_new_cells": 172.56,
+        "cells_treated": 42,
+        "unit_travel_km": 20.22
+      }
+    },
+    "BLIND01@30": {
+      "none": {
+        "expected_new_cells": 201.22,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 198.13,
+        "cells_treated": 8,
+        "unit_travel_km": 18.61
+      },
+      "optimized": {
+        "expected_new_cells": 186.59,
+        "cells_treated": 50,
+        "unit_travel_km": 19.62
+      }
+    },
+    "BLIND01@42": {
+      "none": {
+        "expected_new_cells": 417.74,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 411.99,
+        "cells_treated": 17,
+        "unit_travel_km": 16.94
+      },
+      "optimized": {
+        "expected_new_cells": 395.52,
+        "cells_treated": 53,
+        "unit_travel_km": 18.25
+      }
+    },
+    "BLIND01@54": {
+      "none": {
+        "expected_new_cells": 564.34,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 557.85,
+        "cells_treated": 19,
+        "unit_travel_km": 14.07
+      },
+      "optimized": {
+        "expected_new_cells": 530.82,
+        "cells_treated": 54,
+        "unit_travel_km": 14.64
+      }
+    },
+    "BLIND01@66": {
+      "none": {
+        "expected_new_cells": 241.23,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 233.9,
+        "cells_treated": 17,
+        "unit_travel_km": 18.2
+      },
+      "optimized": {
+        "expected_new_cells": 213.08,
+        "cells_treated": 57,
+        "unit_travel_km": 13.24
+      }
+    },
+    "BLIND02@18": {
+      "none": {
+        "expected_new_cells": 205.92,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 201.72,
+        "cells_treated": 12,
+        "unit_travel_km": 19.47
+      },
+      "optimized": {
+        "expected_new_cells": 189.3,
+        "cells_treated": 40,
+        "unit_travel_km": 20.78
+      }
+    },
+    "BLIND02@30": {
+      "none": {
+        "expected_new_cells": 301.54,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 295.28,
+        "cells_treated": 15,
+        "unit_travel_km": 17.66
+      },
+      "optimized": {
+        "expected_new_cells": 277.75,
+        "cells_treated": 55,
+        "unit_travel_km": 17.76
+      }
+    },
+    "BLIND02@42": {
+      "none": {
+        "expected_new_cells": 407.05,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 397.75,
+        "cells_treated": 20,
+        "unit_travel_km": 14.52
+      },
+      "optimized": {
+        "expected_new_cells": 371.95,
+        "cells_treated": 56,
+        "unit_travel_km": 16.34
+      }
+    },
+    "BLIND02@54": {
+      "none": {
+        "expected_new_cells": 489.49,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 482.51,
+        "cells_treated": 18,
+        "unit_travel_km": 16.01
+      },
+      "optimized": {
+        "expected_new_cells": 464.16,
+        "cells_treated": 55,
+        "unit_travel_km": 17.14
+      }
+    },
+    "BLIND02@66": {
+      "none": {
+        "expected_new_cells": 305.21,
+        "cells_treated": 0,
+        "unit_travel_km": 0.0
+      },
+      "baseline": {
+        "expected_new_cells": 296.22,
+        "cells_treated": 22,
+        "unit_travel_km": 12.88
+      },
+      "optimized": {
+        "expected_new_cells": 274.08,
+        "cells_treated": 52,
+        "unit_travel_km": 12.49
+      }
+    }
+  },
+  "containment": {
+    "CAL01": {
+      "baseline": {
+        "mean_burned_area_ha": 939.8,
+        "median_burned_area_ha": 366.5,
+        "contained_runs": 10,
+        "mean_containment_min_when_contained": 80.0,
+        "mean_containment_min": 400.0,
+        "median_containment_min": 415.0,
+        "mean_unit_travel_km": 39.75,
+        "mean_cells_treated": 124.5,
+        "mean_refills": 11.35
+      },
+      "optimized": {
+        "mean_burned_area_ha": 11.3,
+        "median_burned_area_ha": 9.5,
+        "contained_runs": 20,
+        "mean_containment_min_when_contained": 62.0,
+        "mean_containment_min": 62.0,
+        "median_containment_min": 55.0,
+        "mean_unit_travel_km": 22.61,
+        "mean_cells_treated": 17.2,
+        "mean_refills": 0.05
+      },
+      "paired_containment_both_contained": {
+        "seeds": 10,
+        "baseline_mean_min": 80.0,
+        "optimized_mean_min": 62.0
+      },
+      "improvement_pct": {
+        "burned_area": 98.8,
+        "containment_time": 84.5,
+        "unit_travel": 43.1,
+        "cells_treated": 86.2,
+        "seeds_optimized_better": 17,
+        "seeds_tied": 2,
+        "seeds_optimized_worse": 1,
+        "max_loss_ha": 1.0
+      }
+    },
+    "BLIND01": {
+      "baseline": {
+        "mean_burned_area_ha": 722.5,
+        "median_burned_area_ha": 22.0,
+        "contained_runs": 13,
+        "mean_containment_min_when_contained": 84.6,
+        "mean_containment_min": 307.0,
+        "median_containment_min": 110.0,
+        "mean_unit_travel_km": 33.77,
+        "mean_cells_treated": 88.5,
+        "mean_refills": 7.2
+      },
+      "optimized": {
+        "mean_burned_area_ha": 11.0,
+        "median_burned_area_ha": 9.5,
+        "contained_runs": 20,
+        "mean_containment_min_when_contained": 61.5,
+        "mean_containment_min": 61.5,
+        "median_containment_min": 55.0,
+        "mean_unit_travel_km": 22.72,
+        "mean_cells_treated": 17.0,
+        "mean_refills": 0.1
+      },
+      "paired_containment_both_contained": {
+        "seeds": 13,
+        "baseline_mean_min": 84.6,
+        "optimized_mean_min": 60.8
+      },
+      "improvement_pct": {
+        "burned_area": 98.5,
+        "containment_time": 80.0,
+        "unit_travel": 32.7,
+        "cells_treated": 80.8,
+        "seeds_optimized_better": 17,
+        "seeds_tied": 2,
+        "seeds_optimized_worse": 1,
+        "max_loss_ha": 1.0
+      }
+    },
+    "BLIND02": {
+      "baseline": {
+        "mean_burned_area_ha": 840.7,
+        "median_burned_area_ha": 23.0,
+        "contained_runs": 11,
+        "mean_containment_min_when_contained": 79.1,
+        "mean_containment_min": 367.5,
+        "median_containment_min": 105.0,
+        "mean_unit_travel_km": 37.42,
+        "mean_cells_treated": 106.6,
+        "mean_refills": 9.55
+      },
+      "optimized": {
+        "mean_burned_area_ha": 10.9,
+        "median_burned_area_ha": 9.5,
+        "contained_runs": 20,
+        "mean_containment_min_when_contained": 60.5,
+        "mean_containment_min": 60.5,
+        "median_containment_min": 60.0,
+        "mean_unit_travel_km": 22.45,
+        "mean_cells_treated": 16.9,
+        "mean_refills": 0.05
+      },
+      "paired_containment_both_contained": {
+        "seeds": 11,
+        "baseline_mean_min": 79.1,
+        "optimized_mean_min": 60.9
+      },
+      "improvement_pct": {
+        "burned_area": 98.7,
+        "containment_time": 83.5,
+        "unit_travel": 40.0,
+        "cells_treated": 84.1,
+        "seeds_optimized_better": 17,
+        "seeds_tied": 1,
+        "seeds_optimized_worse": 2,
+        "max_loss_ha": 1.0
+      }
+    }
+  },
+  "status": "SUCCESS",
+  "runtime_s": 129.6
+}

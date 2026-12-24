@@ -1,7 +1,7 @@
 {
   "mission": "Ooty Hacks 2026 - Mission 01: The Fireline",
   "status": "success",
-  "generated_utc": "2026-12-19T16:32:51+00:00",
+  "generated_utc": "2026-12-24T16:07:29+00:00",
   "config": {
     "input_dir": "data",
     "output_dir": "results",
@@ -36,24 +36,23 @@
       "grid.csv",
       "historical_ignitions.csv"
     ],
-    "files_skipped": {},
+    "files_skipped": {
+      "adaption_expanded.csv": "missing x/y columns",
+      "adaption_input.csv": "missing x/y columns"
+    },
     "columns_skipped": {},
     "missing_values_fixed": {
-      "total": 80,
+      "total": 45,
       "by_field": {
-        "burned": 5,
         "elevation": 15,
         "vegetation_density": 15,
-        "moisture": 15,
-        "wind_speed": 15,
         "wind_direction": 15
       }
     },
     "duplicates_removed": {
-      "total": 19,
+      "total": 10,
       "by_file": {
-        "grid.csv": 10,
-        "historical_ignitions.csv": 9
+        "grid.csv": 10
       }
     },
     "invalid_rows_dropped": {
@@ -81,109 +80,109 @@
     "fallback_reason": null,
     "target_used": "burned: burned_count > 0",
     "n_cells": 4096,
-    "n_positive": 50,
-    "positive_rate": 0.0122,
+    "n_positive": 391,
+    "positive_rate": 0.0955,
     "n_train": 3072,
     "n_test": 1024,
-    "accuracy": 0.9883,
-    "majority_class_baseline_accuracy": 0.9883,
-    "roc_auc": 0.4118,
+    "accuracy": 0.9043,
+    "majority_class_baseline_accuracy": 0.9043,
+    "roc_auc": 0.6886,
     "roc_auc_note": null,
     "feature_importances": {
-      "vegetation_density": 0.1635,
-      "slope": 0.1619,
-      "elevation": 0.1541,
-      "wind_speed": 0.1419,
-      "moisture": 0.131,
-      "wind_dir_cos": 0.128,
-      "wind_dir_sin": 0.1196
+      "elevation": 0.1933,
+      "slope": 0.1591,
+      "moisture": 0.1588,
+      "vegetation_density": 0.138,
+      "wind_dir_cos": 0.1223,
+      "wind_dir_sin": 0.1192,
+      "wind_speed": 0.1093
     },
     "top_5_risk_coordinates": [
       {
-        "row": 35,
-        "col": 52,
-        "x": 52,
-        "y": 35,
-        "risk": 0.2219
+        "row": 28,
+        "col": 41,
+        "x": 41,
+        "y": 28,
+        "risk": 0.688
       },
       {
-        "row": 20,
-        "col": 32,
-        "x": 32,
-        "y": 20,
-        "risk": 0.2144
+        "row": 26,
+        "col": 39,
+        "x": 39,
+        "y": 26,
+        "risk": 0.6684
       },
       {
-        "row": 32,
+        "row": 24,
         "col": 38,
         "x": 38,
-        "y": 32,
-        "risk": 0.1986
+        "y": 24,
+        "risk": 0.6059
       },
       {
-        "row": 53,
-        "col": 21,
-        "x": 21,
-        "y": 53,
-        "risk": 0.1957
+        "row": 29,
+        "col": 41,
+        "x": 41,
+        "y": 29,
+        "risk": 0.6058
       },
       {
-        "row": 4,
-        "col": 63,
-        "x": 63,
-        "y": 4,
-        "risk": 0.195
+        "row": 25,
+        "col": 38,
+        "x": 38,
+        "y": 25,
+        "risk": 0.5914
       }
     ],
     "coordinate_convention": "row = y (0 = north edge), col = x (0 = west edge)"
   },
   "baseline_metrics": {
-    "total_burned_cells": 183,
-    "total_burned_hectares": 183.0,
-    "containment_time_minutes": 550.0,
+    "total_burned_cells": 4058,
+    "total_burned_hectares": 4058.0,
+    "containment_time_minutes": 1000.0,
     "active_burning_cells": 0,
-    "ticks_elapsed": 55,
-    "total_unit_travel_distance_km": 36.055,
-    "total_resources_used": 89,
-    "actions_on_burning_cells": 89,
+    "ticks_elapsed": 100,
+    "total_unit_travel_distance_km": 34.375,
+    "total_resources_used": 150,
+    "actions_on_burning_cells": 150,
     "actions_on_unburned_cells": 0,
     "fire_contained": true
   },
   "optimized_metrics": {
-    "total_burned_cells": 62,
-    "total_burned_hectares": 62.0,
-    "containment_time_minutes": 190.0,
+    "total_burned_cells": 61,
+    "total_burned_hectares": 61.0,
+    "containment_time_minutes": 220.0,
     "active_burning_cells": 0,
-    "ticks_elapsed": 19,
-    "total_unit_travel_distance_km": 23.795,
-    "total_resources_used": 28,
+    "ticks_elapsed": 22,
+    "total_unit_travel_distance_km": 23.222,
+    "total_resources_used": 30,
     "actions_on_burning_cells": 18,
-    "actions_on_unburned_cells": 10,
+    "actions_on_unburned_cells": 12,
     "fire_contained": true
   },
   "improvement_pct": {
-    "burned_area_reduction_pct": 66.12,
-    "containment_time_reduction_pct": 65.45,
-    "travel_distance_reduction_pct": 34.0,
-    "resources_used_reduction_pct": 68.54,
+    "burned_area_reduction_pct": 98.5,
+    "containment_time_reduction_pct": 78.0,
+    "travel_distance_reduction_pct": 32.44,
+    "resources_used_reduction_pct": 80.0,
     "active_burning_cells_reduction_pct": null,
-    "ticks_elapsed_reduction_pct": 65.45,
-    "burned_hectares_saved": 121.0,
-    "burned_cells_saved": 121,
-    "containment_time_saved_minutes": 360.0,
-    "travel_distance_delta_km": -12.26,
-    "resources_used_delta": -61,
+    "ticks_elapsed_reduction_pct": 78.0,
+    "burned_hectares_saved": 3997.0,
+    "burned_cells_saved": 3997,
+    "containment_time_saved_minutes": 780.0,
+    "travel_distance_delta_km": -11.153,
+    "resources_used_delta": -120,
     "sign_convention": "*_reduction_pct / *_saved: positive = optimized better (lower). *_delta: optimized minus baseline (negative = optimized used less). None = not computable (e.g. a fire was never contained, or baseline is 0)."
   },
   "robustness": {
     "n_seeds": 20,
-    "mean_baseline_hectares": 150.9,
-    "mean_optimized_hectares": 39.9,
-    "mean_burned_area_reduction_pct": 73.56,
-    "optimized_better": 17,
-    "tied": 2,
-    "optimized_worse": 1
+    "mean_baseline_hectares": 3463.15,
+    "mean_optimized_hectares": 263.8,
+    "mean_burned_area_reduction_pct": 92.38,
+    "optimized_better": 19,
+    "tied": 1,
+    "optimized_worse": 0
   },
   "errors": [],
-  "runtime_seconds": 2.61
+  "runtime_seconds": 3.91
 }
